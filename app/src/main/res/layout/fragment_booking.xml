@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:padding="16dp">
+
+    <ImageButton
+        android:id="@+id/btnBack"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Back"
+        android:src="@drawable/ic_back"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvBookingTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Make a Booking"
+        android:textColor="@color/orange"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <EditText
+        android:id="@+id/etCheckInDate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Check-in Date (DD/MM/YYYY)"
+        android:textColor="@color/black"
+        android:textColorHint="@color/grey_dark"
+        android:backgroundTint="@color/orange"
+        android:layout_marginTop="24dp"
+        app:layout_constraintTop_toBottomOf="@id/tvBookingTitle"/>
+
+    <EditText
+        android:id="@+id/etCheckOutDate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Check-out Date (DD/MM/YYYY)"
+        android:textColor="@color/black"
+        android:textColorHint="@color/grey_dark"
+        android:backgroundTint="@color/orange"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@id/etCheckInDate"/>
+
+    <EditText
+        android:id="@+id/etGuestCount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Number of Guests"
+        android:inputType="number"
+        android:textColor="@color/black"
+        android:textColorHint="@color/grey_dark"
+        android:backgroundTint="@color/orange"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@id/etCheckOutDate"/>
+
+    <Button
+        android:id="@+id/btnConfirmBooking"
+        style="@style/SquareButtonStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Confirm Booking"
+        android:layout_marginTop="32dp"
+        app:layout_constraintTop_toBottomOf="@id/etGuestCount"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

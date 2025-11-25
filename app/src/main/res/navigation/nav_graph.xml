@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.asg3.ui.HomeFragment"
+        android:label="Home"
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_homeFragment_to_hotelListFragment"
+            app:destination="@id/hotelListFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_hotelDetailFragment"
+            app:destination="@id/hotelDetailFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_profileFragment"
+            app:destination="@id/profileFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/hotelListFragment"
+        android:name="com.example.asg3.ui.HotelListFragment"
+        android:label="Hotel List"
+        tools:layout="@layout/fragment_hotel_list">
+        <action
+            android:id="@+id/action_hotelListFragment_to_hotelDetailFragment"
+            app:destination="@id/hotelDetailFragment" />
+        <action
+            android:id="@+id/action_hotelListFragment_to_myBookingsFragment"
+            app:destination="@id/myBookingsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/hotelDetailFragment"
+        android:name="com.example.asg3.ui.HotelDetailFragment"
+        android:label="Hotel Detail"
+        tools:layout="@layout/fragment_hotel_detail">
+        <argument
+            android:name="hotel"
+            app:argType="com.example.asg3.data.entities.Hotel" />
+        <action
+            android:id="@+id/action_hotelDetailFragment_to_bookingFragment"
+            app:destination="@id/bookingFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/bookingFragment"
+        android:name="com.example.asg3.ui.BookingFragment"
+        android:label="Booking"
+        tools:layout="@layout/fragment_booking">
+        <action
+            android:id="@+id/action_bookingFragment_to_myBookingsFragment"
+            app:destination="@id/myBookingsFragment"
+            app:popUpTo="@id/homeFragment" />
+        <action
+            android:id="@+id/action_bookingFragment_to_loginFragment"
+            app:destination="@id/loginFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/myBookingsFragment"
+        android:name="com.example.asg3.ui.MyBookingsFragment"
+        android:label="My Bookings"
+        tools:layout="@layout/fragment_my_bookings" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.asg3.ui.ProfileFragment"
+        android:label="Profile"
+        tools:layout="@layout/fragment_profile">
+        <action
+            android:id="@+id/action_profileFragment_to_loginFragment"
+            app:destination="@id/loginFragment" />
+        <action
+            android:id="@+id/action_profileFragment_to_myBookingsFragment"
+            app:destination="@id/myBookingsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.asg3.ui.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_loginFragment_to_signUpFragment"
+            app:destination="@id/signUpFragment" />
+        <action
+            android:id="@+id/action_loginFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/homeFragment"
+            app:popUpToInclusive="false" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/signUpFragment"
+        android:name="com.example.asg3.ui.SignUpFragment"
+        android:label="Sign Up"
+        tools:layout="@layout/fragment_signup">
+        <action
+            android:id="@+id/action_signUpFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/homeFragment"
+            app:popUpToInclusive="false" />
+    </fragment>
+</navigation>
